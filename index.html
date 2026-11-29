@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chạm Vần - Gói di sản vào trang giấy</title>
+    <style>
+        :root {
+            --bg-color: #FDFBF7;
+            --accent-color: #800020;
+            --text-dark: #2C2523;
+            --grey-light: #EAE4DA;
+            --white: #FFFFFF;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', Times, serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* NAVIGATION BAR */
+        nav {
+            background-color: var(--accent-color);
+            color: var(--white);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 15px;
+            transition: opacity 0.3s;
+        }
+
+        nav ul li a:hover {
+            opacity: 0.8;
+        }
+
+        /* HERO BANNER SECTION */
+        .hero {
+            text-align: center;
+            padding: 120px 10%;
+            background-color: var(--grey-light);
+            background-image: linear-gradient(rgba(234, 228, 218, 0.7), rgba(253, 251, 247, 0.9));
+            border-bottom: 1px dashed var(--accent-color);
+        }
+
+        .hero h1 {
+            font-size: 54px;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+            letter-spacing: 6px;
+        }
+
+        .hero p {
+            font-size: 19px;
+            font-style: italic;
+            margin-bottom: 35px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--white);
+            padding: 14px 35px;
+            text-decoration: none;
+            font-weight: bold;
+            letter-spacing: 1px;
+            border-radius: 4px;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .cta-btn:hover {
+            background-color: #5d0017;
+            transform: translateY(-2px);
+        }
+
+        /* MAIN CONTAINER */
+        .container {
+            max-width: 1100px;
+            margin: 70px auto;
+            padding: 0 20px;
+        }
+
+        h2 {
+            font-size: 30px;
+color: var(--accent-color);
+            margin-bottom: 35px;
+            text-align: center;
+            position: relative;
+        }
+
+        h2::after {
+            content: "✦";
+            display: block;
+            font-size: 14px;
+            margin-top: 5px;
+            color: var(--accent-color);
+        }
+
+        /* BRAND STATEMENT */
+        .about-box {
+            background-color: var(--white);
+            padding: 40px;
+            border-left: 4px solid var(--accent-color);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+            font-size: 17px;
+            text-align: justify;
+            border-radius: 0 4px 4px 0;
+        }
+
+        /* PRODUCTS DYNAMIC GRID */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 35px;
+            margin-top: 40px;
+        }
+
+        .product-card {
+            background-color: var(--white);
+            border: 1px solid var(--grey-light);
+            border-radius: 4px;
+            padding: 25px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.01);
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(128, 0, 32, 0.08);
+        }
+
+        .product-img-placeholder {
+            height: 220px;
+            background-color: var(--grey-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-color);
+            font-weight: bold;
+            font-size: 18px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            border: 1px dashed var(--accent-color);
+            letter-spacing: 1px;
+        }
+
+        .product-card h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+            color: var(--text-dark);
+        }
+
+        .product-card p {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 20px;
+            height: 44px;
+            overflow: hidden;
+        }
+
+        .price {
+            font-weight: bold;
+            color: var(--accent-color);
+            font-size: 18px;
+            border-top: 1px solid var(--grey-light);
+            padding-top: 10px;
+        }
+
+        /* LAW & CONTENT STRATEGY LAYOUT */
+        .flex-sections {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 35px;
+        }
+
+        .info-card {
+            background-color: var(--white);
+            padding: 35px;
+            border: 1px solid var(--grey-light);
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.01);
+        }
+
+        .info-card h3 {
+            color: var(--accent-color);
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--grey-light);
+            padding-bottom: 8px;
+font-size: 20px;
+        }
+
+        .info-card ul {
+            list-style-type: square;
+            padding-left: 20px;
+        }
+
+        .info-card li {
+            margin-bottom: 12px;
+            font-size: 15px;
+            text-align: justify;
+        }
+
+        /* FOOTER BRANDING */
+        footer {
+            background-color: var(--text-dark);
+            color: var(--grey-light);
+            padding: 50px 5%;
+            font-size: 14px;
+            margin-top: 100px;
+            border-top: 3px solid var(--accent-color);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .footer-brand h4 {
+            color: var(--white);
+            font-size: 20px;
+            margin-bottom: 12px;
+            letter-spacing: 2px;
+        }
+
+        .footer-brand p {
+            opacity: 0.8;
+        }
+
+        .footer-right {
+            text-align: right;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .flex-sections {
+                grid-template-columns: 1fr;
+            }
+            .footer-right {
+                text-align: left;
+            }
+            .hero h1 {
+                font-size: 38px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- THANH ĐIỀU HƯỚNG MÀU ĐỎ NHÃN HÀNG -->
+    <nav>
+        <div class="logo">CHẠM VẦN</div>
+        <ul>
+            <li><a href="#home">Trang chủ</a></li>
+            <li><a href="#about">Tuyên ngôn</a></li>
+            <li><a href="#products">Sản phẩm</a></li>
+            <li><a href="#legal">Bản quyền & Vận hành</a></li>
+        </ul>
+    </nav>
+
+    <!-- BANNER CHÍNH KHƠI GỢI CẢM XÚC -->
+    <section class="hero" id="home">
+        <h1>CHẠM VẦN</h1>
+        <p>"Gói di sản vào trang giấy, thắp tương lai bằng ngôn từ."</p>
+        <a href="#products" class="cta-btn">KHÁM PHÁ ẤN PHẨM</a>
+    </section>
+
+    <!-- TUYÊN NGÔN GIÁ TRỊ ĐẠT CHUẨN ĐỀ ÁN -->
+    <section class="container" id="about">
+        <h2>Tuyên Ngôn Giá Trị</h2>
+        <div class="about-box">
+Giữa dòng chảy vội vã của kỷ nguyên số, <strong>Chạm Vần</strong> ra đời với sứ mệnh làm sống dậy những giá trị thẩm mỹ của văn học cổ điển Việt Nam thông qua các ấn phẩm văn hóa hiện đại. Chúng tôi không chỉ bán những cuốn sổ tay, những chiếc kẹp sách hay poster thơ ca, mà chúng tôi gửi gắm vào đó một nhịp cầu tinh tế kết nối tâm hồn người trẻ với chiều sâu tư tưởng của cha ông. Mỗi sản phẩm của Chạm Vần là một lời tuyên ngôn gìn giữ hồn cốt văn hóa dân tộc, được bảo bọc minh bạch dưới hành lang bản quyền và thắp sáng bằng hơi thở của công nghệ đương đại.
+        </div>
+    </section>
+
+    <!-- DANH MỤC 3 SẢN PHẨM MẪU BẮT BUỘC -->
+    <section class="container" id="products">
+        <h2>Bộ Sưu Tập Ấn Phẩm</h2>
+        <div class="products-grid">
+            <!-- Sản phẩm 1: Sổ tay trích dẫn -->
+            <div class="product-card">
+                <div class="product-img-placeholder" style="background-color: #800020; color: #FDFBF7;">VẦN ĐIỆU NGÀN NĂM</div>
+                <h3>Sổ tay "Vần Điệu"</h3>
+                <p>Sổ tay da chạm trổ vần thơ cổ, lồng ghép các trích đoạn văn học bằng nghệ thuật viết chữ Calligraphy tỉ mỉ.</p>
+                <div class="price">250.000đ</div>
+            </div>
+            <!-- Sản phẩm 2: Bookmark -->
+            <div class="product-card">
+                <div class="product-img-placeholder">THU VỊNH</div>
+                <h3>Kẹp sách "Thu Vịnh"</h3>
+                <p>Bộ kẹp sách cắt tạo hình nghệ thuật trích thơ Nguyễn Khuyến trên nền giấy mỹ thuật vân gỗ nhập khẩu dập nổi.</p>
+                <div class="price">45.000đ</div>
+            </div>
+            <!-- Sản phẩm 3: Bullet Journal -->
